@@ -2350,6 +2350,30 @@ footer::before {
 		transform-origin: 54% 0;
 	}
 }
+
+
+/* ── היילייטס: גוון מנטה עדין, שונה בבירור מהרקע של צביה ── */
+.logistics { background: #e8f1ee; }
+.logistics .highlight-chip {
+	background: #f7fbf9;
+	border-color: rgba(42, 122, 110, 0.22);
+}
+
+
+/* ── היילייטס: גוונים של האתר – רקע בהיר ונקי, כרטיסים בקרם ── */
+.logistics { background: #fffdf9; }
+.logistics .highlight-chip {
+	background: var(--cream);
+	border-color: rgba(200, 144, 58, 0.35);
+}
+
+
+/* ── כותרת להיילייטס ── */
+.logistics h2.logistics-title {
+	text-align: center;
+	font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+	margin: 0 0 1.4rem;
+}
 </style>
 	</head>
 	<body>
@@ -2522,10 +2546,13 @@ footer::before {
 					<div class="rachela-text">
 						<h2 class="section-title">צביה הדוורית</h2>
 						<p>צביה הדוורית המסורה יודעת מי מחכה למכתב, מה יש בתוך החבילות ועוד.</p>
-						<p>היא גם <strong>סניף דואר מהלך</strong>.</p>
+						<p>
+							היא גם <strong>סניף דואר מהלך</strong>. אפשר אצלה לשלוח מכתבים, לשלם חשבונות, לספר געגועים,
+							לכתוב משאלות ולשלוח אותם ליקום.
+						</p>
 
 						<p class="highlight small-highlight">
-							אפשר אצלה לשלוח מכתבים, לשלם חשבונות, לספר געגועים, לכתוב משאלות ולשלוח אותם ליקום.
+							צביה מגיעה עם חבילה מלאה הפתעות, והילדים מחכים בסקרנות לגלות מה מסתתר בתוכה
 						</p>
 
 
@@ -2569,6 +2596,7 @@ footer::before {
 		<!-- ════════ LOGISTICS ════════ -->
 		<section class="logistics" id="logistics">
 			<div class="container reveal">
+				<h2 class="section-title logistics-title">ההצגה במבט מהיר</h2>
 				<ul class="highlights">
 					<li class="highlight-chip"><span class="hl-icon">⏱️</span><span class="hl-text">אורך הצגה 45 דקות</span></li>
 					<li class="highlight-chip"><span class="hl-icon">🧩</span><span class="hl-text">גמישות והתאמת התוכן לגיל ולחלל</span></li>
