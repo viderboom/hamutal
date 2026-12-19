@@ -448,8 +448,7 @@
 			<div class="footer-inner">
 				<p class="footer-copy">© 2025 תיאטרון השטיינדיז · כל הזכויות שמורות לחמוטל שטיינדי אנדי</p>
 				<p class="footer-credit">
-					בניית אתר ע"י
-					<a href="#" target="_blank" rel="noopener" class="builder-link" dir="ltr">builder boom</a>
+					<a href="https://viderboom.github.io/yesod/" target="_blank" rel="noopener" class="builder-link">בניית אתרים סטודיו יסוד</a>
 				</p>
 			</div>
 		</footer>
@@ -612,9 +611,12 @@
 				if (!pop) return
 				try { if (sessionStorage.getItem('promoClosed')) { pop.hidden = true; return } } catch (e) {}
 				const hero = document.querySelector('.hero')
+				const footer = document.querySelector('footer')
 				const toggle = () => {
 					const limit = hero ? hero.offsetHeight * 0.6 : 400
-					pop.classList.toggle('promo-pop--show', window.scrollY > limit)
+					// ההודעה המרחפת לא עולה על הפוטר
+					const footerVisible = footer && footer.getBoundingClientRect().top < window.innerHeight
+					pop.classList.toggle('promo-pop--show', window.scrollY > limit && !footerVisible)
 				}
 				window.addEventListener('scroll', toggle, { passive: true })
 				toggle()

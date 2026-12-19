@@ -2475,3 +2475,7 @@ section:not(#top) { border-top: 10px solid transparent !important; }
 .about-crew .crew-role { font-size: 0.85rem; margin-bottom: 2px; }
 .about-crew .crew-names { font-size: 0.95rem; line-height: 1.4; }
 .about-credits--start { margin: 1.2rem 0 1.1rem; }
+
+
+/* ── קרדיט בפוטר: קישור ללא כיוון LTR ── */
+.footer-credit .builder-link { direction: rtl; unicode-bidi: normal; }
