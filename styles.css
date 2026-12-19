@@ -67,18 +67,39 @@ body {
 
 .top-banner-track {
 	display: flex;
-	gap: 80px;
+	flex: 0 0 auto;
+	width: max-content;
 	white-space: nowrap;
-	animation: marquee 22s linear infinite;
+	will-change: transform;
+	animation: marquee 30s linear infinite;
+}
+
+/* כל קבוצה כוללת את הרווח שאחריה, כך שכל הקבוצות באותו רוחב בדיוק */
+.tb-group {
+	display: flex;
+	gap: 90px;
+	flex-shrink: 0;
+	padding-inline-end: 90px;
 }
 
 .top-banner-track span {
 	flex-shrink: 0;
 }
 
+/*
+ * הבאנר נכנס תמיד מימין ונע שמאלה ברצף.
+ * 5 קבוצות זהות: ההזזה היא בדיוק קבוצה אחת (20%), ולכן הלולאה חלקה בלי קפיצה.
+ * מתחילים מ-20% ימינה, כך שמימין לבאנר כבר מחכה טקסט והוא לא "מופיע" פתאום.
+ */
 @keyframes marquee {
-	0%   { transform: translateX(0); }
-	100% { transform: translateX(-33.333%); }
+	0%   { transform: translateX(20%); }
+	100% { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.top-banner-track {
+		animation: none;
+	}
 }
 
 
@@ -86,11 +107,10 @@ body {
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
 	align-items: center;
 	text-align: center;
 	position: relative;
-	padding: 60px 24px;
+	padding: clamp(40px, 7vh, 72px) 24px 96px;
 	overflow: hidden;
 }
 
@@ -105,7 +125,7 @@ body {
 	position: absolute;
 	inset: 0;
 	background-size: cover;
-	background-position: center 50%;
+	background-position: center 0%;
 	background-repeat: no-repeat;
 	opacity: 0;
 	transition: opacity 1.2s ease;
@@ -236,6 +256,13 @@ body {
 	position: relative;
 	z-index: 3;
 	max-width: 760px;
+	width: 100%;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	/* הלוגו והקרדיט למעלה (מעל הראש בתמונה), הכפתור למטה */
+	justify-content: space-between;
 }
 
 /* .stage-lights {
@@ -288,9 +315,9 @@ body {
 
 h1.hero-title {
 	font-family: 'Secular One', sans-serif;
-	font-size: clamp(2.8rem, 8vw, 5.5rem);
-	line-height: 1.1;
-  letter-spacing: 6px;
+	font-size: clamp(2.3rem, 9vw, 5rem);
+	line-height: 1;
+	letter-spacing: 2px;
 	color: #fff;
 	text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
 	margin-bottom: 12px;
@@ -312,28 +339,9 @@ h1.hero-title {
 	color: rgba(255, 255, 255, 0.65);
 	font-weight: 300;
 	font-style: italic;
-	margin-bottom: 42px;
+	margin-bottom: 0;
 	opacity: 0;
 	animation: fadeUp 0.9s 2.35s forwards;
-}
-
-/* ── סל תרבות badge (hero) ── */
-.sal-badge {
-	display: block;
-	/* align-items: center; */
-	width: fit-content;
-  background-color: rgba(40, 37, 37, 0.4);  
-	color: rgba(255, 255, 255, 0.82);
-	font-family: 'Heebo', sans-serif;
-	font-size: 0.85rem;
-	font-weight: 400;
-	letter-spacing: 0.04em;
-	margin: 14px auto 4px;
-	/* border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-	border-top: 1px solid rgba(255, 255, 255, 0.3); */
-	padding: 4px 24px;
-	opacity: 0;
-	animation: fadeUp 0.9s 2.1s forwards;
 }
 
 /* ── סל תרבות banner (logistics) ── */
@@ -477,7 +485,7 @@ h2.section-title {
 } */
 /* ── ABOUT ── */
 .about {
-	background: var(--section-alt);
+	background: var(--cream);
 	color: #d8e8f5;
 	color: var(--text-dark);
 	position: relative;
@@ -528,36 +536,6 @@ h2.section-title {
 	border: 0;
 }
 
-/* ווידאו רחלה — lazy load אנכי */
-/* ווידאו רחלה — התאמה למובייל ולדסקטופ */
-.rachela-video-wrap {
-	margin-top: 42px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	width: 100%;
-	padding: 0 16px; /* מרווח ביטחון מהצדדים במובייל */
-}
-#rachelVideoEl {
-	width: 100%;
-	max-width: 280px; /* שומר על הגודל המקורי והצר של הוידאו האנכי */
-	height: auto;
-	border-radius: 16px;
-	box-shadow: 0 8px 32px rgba(60, 30, 80, 0.15);
-	display: block;
-	background-color: #000; /* רקע שחור זמני למקרה של עיכוב קל בטעינת הקובץ */
-}
-
-/* התאמה למסכים קטנים */
-@media (max-width: 480px) {
-	.rachela-video-wrap {
-		margin-top: 28px;
-	}
-	#rachelVideoEl {
-		max-width: 85%; /* יתפוס חלק יפה מהמסך במובייל מבלי לחרוג */
-		box-shadow: 0 6px 20px rgba(60, 30, 80, 0.12);
-	}
-}
 .video-lazy {
 	position: relative;
 	width: 280px;
@@ -756,18 +734,26 @@ h2.section-title {
 	position: sticky;
 	top: 24px;
 	align-self: start;
-	height: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
 }
 
 .rachela-photo {
 	width: 100%;
-	height: 100%;
-	min-height: 300px;
+	height: auto;
+	aspect-ratio: 4 / 5;
 	object-fit: cover;
 	object-position: center top;
 	display: block;
 	border-radius: 16px;
 	box-shadow: 0 8px 28px rgba(60, 30, 80, 0.18);
+}
+
+/* תמונת הספרייה: לרוחב, מתחת לתמונה הראשית */
+.rachela-photo-library {
+	aspect-ratio: 4 / 3;
+	object-position: 55% 35%;
 }
 
 .rachela-text {
@@ -796,11 +782,6 @@ h2.section-title {
 	margin: 20px 0 8px;
 }
 
-/* תמונה שנייה — נסתרת בדסקטופ */
-.rachela-photo-mobile {
-	display: none;
-}
-
 @media (max-width: 620px) {
 	.offer-grid {
 		display: grid;
@@ -822,14 +803,14 @@ h2.section-title {
 		gap: 8px;
 	}
 
-	.rachela-photo-mobile {
-		display: block;
-	}
-
-	.rachela-photo {
+	.rachela-photo,
+	.rachela-photo-library {
 		height: 200px;
-		min-height: unset;
+		aspect-ratio: auto;
 		object-position: center 20%;
+	}
+	.rachela-photo-library {
+		object-position: 55% 40%;
 	}
 }
 
@@ -848,8 +829,7 @@ h2.section-title {
 .show-item {
 	background: var(--cream);
 	border-radius: 16px;
-	border-right: 4px solid rgba(168, 51, 42, 0.35);
-	transition:
+		transition:
 		background 0.2s,
 		transform 0.2s;
 	overflow: hidden;
@@ -961,7 +941,7 @@ h2.section-title {
 
 /* הצגת התוכן בפתיחה */
 .show-item.open .show-body {
-	max-height: 300px;
+	max-height: 400px;
 	padding-bottom: 24px;
 }
 
@@ -1006,42 +986,59 @@ h2.section-title {
 /* ── LOGISTICS ── */
 
 .logistics {
-	background: var(--cream);
+	background: var(--section-alt);
 }
-.logistics-grid {
-	margin-top: 32px;
+.logistics {
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+.highlights {
+	list-style: none;
+	margin: 0 auto;
+	padding: 0;
+	max-width: 860px;
 	display: grid;
-	gap: 20px;
-	grid-template-columns: repeat(4, 1fr);
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
 }
-
-@media (max-width: 680px) {
-	.logistics-grid {
-		grid-template-columns: repeat(2, 1fr);
-	}
-}
-.log-card {
-	text-align: center;
-	background: var(--cream-dark);
+.highlight-chip {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 10px;
+	padding: 16px 14px 18px;
+	background: var(--cream);
+	border: 1px solid rgba(0, 0, 0, 0.06);
 	border-radius: 18px;
-	padding: 28px 20px;
-	border: 1px solid rgba(0, 0, 0, 0.05);
+	text-align: center;
 }
-.log-icon {
-	font-size: 2rem;
-	margin-bottom: 12px;
+.hl-icon {
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 2px 8px rgba(44, 24, 16, 0.1);
+	font-size: 1.35rem;
+	line-height: 1;
 }
-.log-label {
-	font-size: 0.78rem;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--text-mid);
-	margin-bottom: 6px;
-}
-.log-value {
+.hl-text {
 	font-family: 'Secular One', sans-serif;
-	font-size: 1.1rem;
+	font-size: 1rem;
+	line-height: 1.4;
+	letter-spacing: 0.01em;
 	color: var(--navy);
+	text-wrap: balance;
+}
+/* מסך צר: 2×2 סימטרי */
+@media (max-width: 760px) {
+	.highlights {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 420px;
+		gap: 10px;
+	}
 }
 
 /* ── PRICING ── */
@@ -1128,26 +1125,25 @@ h2.section-title {
 
 .testimonial-card {
 	background: var(--cream);
-	border-radius: 20px;
-	padding: 36px 40px;
+	border-radius: 16px;
+	padding: 22px 28px;
 	margin-top: 32px;
-	border-right: 5px solid var(--deep-red);
 	box-shadow: 0 4px 20px rgba(44, 24, 16, 0.07);
 	position: relative;
 }
 .testimonial-quote {
-	font-size: 3.5rem;
+	font-size: 2.2rem;
 	color: var(--deep-red);
 	opacity: 0.25;
 	line-height: 1;
-	margin-bottom: 8px;
+	margin-bottom: 4px;
 	font-family: Georgia, serif;
 }
 .testimonial-text {
-	font-size: 1.08rem;
-	line-height: 1.85;
+	font-size: 0.98rem;
+	line-height: 1.7;
 	color: var(--text-dark);
-	margin-bottom: 20px;
+	margin-bottom: 14px;
 }
 .testimonial-author {
 	display: flex;
@@ -1190,7 +1186,7 @@ h2.section-title {
 		grid-template-columns: 1fr;
 	}
 	.testimonial-card {
-		padding: 24px 22px;
+		padding: 18px 18px;
 	}
 }
 
@@ -1355,3 +1351,1127 @@ footer a {
 		padding: 14px 28px;
 	}
 }
+
+
+/* ── CHARACTER CREDIT (רחלה / צביה) ── */
+.rachela-text .character-credit {
+	font-size: 0.92rem;
+	line-height: 1.6;
+	font-style: italic;
+	color: var(--text-mid);
+	margin-top: 22px;
+	padding-top: 14px;
+	border-top: 1px solid rgba(168, 51, 42, 0.2);
+}
+
+/* ── 3 הצגות של רחלה בשורה אחת, ברוחב שווה ── */
+.shows-list:not(.shows-list--single) {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: start;
+}
+@media (max-width: 900px) {
+	.shows-list:not(.shows-list--single) {
+		grid-template-columns: 1fr;
+	}
+}
+.shows-list--single {
+	grid-template-columns: 1fr;
+}
+
+/* ── ZVIA ── */
+.zvia {
+	background: var(--cream);
+	position: relative;
+	overflow: hidden;
+}
+.zvia .shows-list {
+	margin-top: 40px;
+}
+.zvia .show-item {
+	background: var(--cream);
+}
+.zvia .show-item:hover {
+	background: var(--cream-dark);
+}
+.zvia-photo {
+	object-position: center top;
+}
+.zvia-avatar {
+	object-position: center 12%;
+	transform: scale(1.5);
+	transform-origin: center 20%;
+}
+
+/* תמונה אחת של צביה, באותו גודל של תמונה אחת של רחלה במובייל */
+@media (max-width: 620px) {
+	.zvia .rachela-images {
+		grid-template-columns: 1fr;
+		width: calc(50% - 4px);
+		margin: 0 auto;
+	}
+}
+
+
+
+/* ── הדגשה עדינה של "רק" ו"גם" במשפט של רחלה ── */
+.rachela-text .em-word {
+	font-weight: 700;
+	color: var(--deep-red);
+	text-decoration: underline;
+	text-decoration-color: var(--warm-gold);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 5px;
+}
+
+
+
+
+/* ── TESTIMONIALS SLIDER ── */
+.t-slider {
+	margin: 28px auto 0;
+	max-width: 700px;
+}
+.t-viewport {
+	overflow: hidden;
+	touch-action: pan-y;
+	cursor: grab;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.t-viewport:active {
+	cursor: grabbing;
+}
+.t-track {
+	display: flex;
+	align-items: stretch;
+	transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+	will-change: transform;
+}
+.t-track.dragging {
+	transition: none;
+}
+.t-slide {
+	flex: 0 0 100%;
+	min-width: 0;
+	padding: 4px 6px 16px;
+	display: flex;
+}
+.t-slide .testimonial-card {
+	margin-top: 0;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.t-slide .testimonial-text {
+	flex-grow: 1;
+}
+.t-dots {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 4px;
+}
+.t-dot {
+	width: 10px;
+	height: 10px;
+	padding: 0;
+	border: 0;
+	border-radius: 10px;
+	background: rgba(168, 51, 42, 0.25);
+	cursor: pointer;
+	transition:
+		background 0.3s,
+		width 0.3s;
+}
+.t-dot:hover {
+	background: rgba(168, 51, 42, 0.5);
+}
+.t-dot.active {
+	width: 28px;
+	background: var(--deep-red);
+}
+@media (prefers-reduced-motion: reduce) {
+	.t-track {
+		transition: none;
+	}
+}
+
+
+
+/* ── וידאו בגלריה (סרטון לאורך, פני הילדים מטושטשות) ── */
+.gallery-video {
+	width: 100%;
+	aspect-ratio: 4/3;
+	border-radius: 16px;
+	overflow: hidden;
+	background: var(--navy);
+	box-shadow: 0 6px 24px rgba(44, 24, 16, 0.12);
+}
+.gallery-video video {
+	width: 100%;
+	height: 100%;
+	display: block;
+	/* הסרטון לאורך, לכן מוצג במלואו עם פסים בצדדים ולא נחתך */
+	object-fit: contain;
+}
+
+
+/* ── לוגואים לפני הפוטר ── */
+.supporters {
+	background: var(--cream);
+	padding: 36px 24px 30px;
+}
+.supporters-inner {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	max-width: 900px;
+	margin: 0 auto;
+}
+.supporters-label {
+	font-size: 1.1rem;
+	color: var(--text-mid);
+}
+.supporters-logos {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 16px 36px;
+}
+.supporter-logo {
+	height: 56px;
+	width: auto;
+	display: block;
+}
+.supporter-logo--wide {
+	height: auto;
+	width: 120px;
+}
+.supporter-logo--ms {
+	height: 84px;
+}
+
+
+/* ── וידאו אנכי של רחלה בגלריה ── */
+.gallery-video--rachela video {
+	background: #000;
+}
+/* 13 אריחים: האחרון נשאר לבד בשורה, ממורכז במחשב */
+@media (min-width: 601px) {
+	.media-gallery > :last-child:nth-child(3n + 1) {
+		grid-column: 2;
+	}
+}
+
+
+
+/* ── פוטר: קרדיט תיאטרון מימין, קרדיט בניית האתר משמאל ── */
+.footer-inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 24px;
+	max-width: 1000px;
+	margin: 0 auto;
+	text-align: right;
+}
+.footer-credit {
+	margin: 0;
+}
+.footer-copy {
+	margin: 0;
+}
+.builder-link {
+	color: rgba(255, 255, 255, 0.75);
+	font-weight: 600;
+	text-decoration: none;
+	unicode-bidi: isolate;
+}
+.builder-link:hover {
+	color: #fff;
+}
+@media (max-width: 600px) {
+	.footer-inner {
+		justify-content: center;
+		text-align: center;
+	}
+}
+
+
+/* ── שורת תמונות קטנות באזור האודות, ברוחב הפסקה ── */
+.photo-row {
+	max-width: 680px;
+	margin: 26px 0 0;
+}
+.photo-row-list {
+	display: flex;
+	gap: 10px;
+}
+.photo-row-item {
+	flex: 1 1 0;
+	min-width: 0;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	border-radius: 12px;
+	box-shadow: 0 4px 14px rgba(44, 24, 16, 0.12);
+}
+.photo-row-item img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: cover;
+	object-position: center 25%;
+}
+.photo-row-item:nth-child(1) img {
+	object-position: 38% 30%;
+}
+.photo-row-item:nth-child(5) img {
+	object-position: 55% 40%;
+}
+@media (max-width: 600px) {
+	.photo-row-list {
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: none;
+		padding-bottom: 8px;
+	}
+	.photo-row-list::-webkit-scrollbar {
+		display: none;
+	}
+	.photo-row-item {
+		flex: 0 0 130px;
+		scroll-snap-align: start;
+	}
+}
+
+
+/* ── "מאחורי הקלעים": כותרת + כותרת משנה + חץ לפתיחה ── */
+.stage { text-align: center; }
+.stage-heading { margin: 0; }
+.stage-trigger {
+	all: unset;
+	box-sizing: border-box;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 6px 0 4px;
+	text-align: center;
+}
+.stage-trigger:focus-visible { outline: 3px solid var(--warm-gold); outline-offset: 6px; border-radius: 12px; }
+.stage-title {
+	font-family: 'Secular One', sans-serif;
+	font-size: clamp(1.9rem, 6vw, 2.8rem);
+	line-height: 1.15;
+	color: var(--navy);
+	font-weight: 400;
+}
+.stage-title::after {
+	content: '';
+	display: block;
+	width: 56px;
+	height: 3px;
+	margin: 12px auto 0;
+	border-radius: 3px;
+	background: var(--warm-gold);
+}
+.stage-sub {
+	display: block;
+	max-width: 560px;
+	font-family: 'Heebo', sans-serif;
+	font-size: clamp(1rem, 3.4vw, 1.15rem);
+	font-weight: 400;
+	line-height: 1.7;
+	color: var(--text-mid);
+}
+.stage-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	margin-top: 6px;
+	font-family: 'Heebo', sans-serif;
+	font-weight: 700;
+	font-size: 0.98rem;
+	color: var(--deep-red);
+}
+.stage-arrow {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	border: 2px solid var(--deep-red);
+	transition: transform 0.45s ease, background 0.25s ease, color 0.25s ease;
+}
+.stage-arrow svg { width: 18px; height: 18px; }
+.stage-trigger:hover .stage-arrow { background: var(--deep-red); color: #fff; }
+.stage-trigger[aria-expanded='true'] .stage-arrow { transform: rotate(180deg); }
+.stage-more-text::before { content: 'עוד על התיאטרון'; }
+.stage-trigger[aria-expanded='true'] .stage-more-text::before { content: 'פחות'; }
+
+.stage-content {
+	display: grid;
+	grid-template-rows: 1fr;
+	transition: grid-template-rows 0.6s ease, opacity 0.5s ease;
+	opacity: 1;
+	text-align: right;
+}
+.stage-content-inner { overflow: hidden; min-height: 0; }
+.stage-body { padding: 28px 0 6px; }
+.stage--closed .stage-content { grid-template-rows: 0fr; opacity: 0; }
+.stage--closed .stage-content-inner { visibility: hidden; transition: visibility 0s 0.6s; }
+@media (prefers-reduced-motion: reduce) {
+	.stage-content, .stage-arrow { transition: none; }
+}
+
+/* ── בולטים בבלוק "הצגות ייחודיות לגיל הרך" ── */
+.soft-frame-body > p + p {
+	margin-top: 10px;
+}
+.soft-bullets {
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+}
+.soft-bullets li {
+	position: relative;
+	padding-right: 24px;
+	font-size: 1.05rem;
+	line-height: 1.85;
+	color: var(--text-mid);
+}
+.soft-bullets li::before {
+	content: '';
+	position: absolute;
+	right: 4px;
+	top: 0.82em;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--warm-gold);
+}
+
+
+/* ── "איך מרגישים ספרים" כמו לוגו: שלוש מילים במאונך, כל אחת מעט עקומה ── */
+.hero-title .logo-word {
+	display: block;
+	width: fit-content;
+	margin: 0 auto;
+	transform-origin: center;
+}
+.hero-title .logo-word:nth-child(1) {
+	font-size: 0.72em;
+	transform: rotate(-5deg) translateX(0.6em);
+	margin-bottom: -0.05em;
+}
+.hero-title .logo-word:nth-child(2) {
+	font-size: 1.12em;
+	transform: rotate(3deg);
+}
+.hero-title .logo-word:nth-child(3) {
+	font-size: 0.9em;
+	transform: rotate(-3deg) translateX(-0.5em);
+	margin-top: -0.05em;
+}
+
+
+/* ── עדכון: כרטיסיות עם מסגרת מקווקוות עדינה (במקום בורדר חד־צדדי) ── */
+.show-item {
+	border: 1.5px dashed rgba(168, 51, 42, 0.38);
+}
+.testimonial-card {
+	border: 1.5px dashed rgba(168, 51, 42, 0.38);
+}
+
+/* ── הדגשה נגישה ועדינה של "רק" ו"גם": בלי צבע, רק משקל וקו תחתון עדין ── */
+.rachela-text .em-word {
+	font-style: normal;
+	font-weight: 700;
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: rgba(44, 24, 16, 0.4);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 5px;
+}
+
+@media (max-width: 620px) {
+	.rachela .rachela-images {
+		grid-template-columns: 1fr;
+		width: calc(50% - 4px);
+		margin: 0 auto;
+	}
+}
+
+.rachela-images { position: static; }
+
+
+/* ── עדכון: הדגשות בלי קו תחתון וקצת גדולות יותר ── */
+.rachela-text .em-word {
+	text-decoration: none;
+	font-size: 1.12em;
+	font-weight: 700;
+}
+
+/* ── עדכון: כרטיסי ההצגות – תמונה פעם מימין ופעם משמאל ── */
+.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-header {
+	flex-direction: row-reverse;
+}
+.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-chevron {
+	transform: rotate(180deg);
+}
+.shows-list:not(.shows-list--single) .show-item:nth-child(even).open .show-chevron {
+	transform: rotate(90deg);
+}
+@media (max-width: 900px) {
+	.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-header {
+		flex-direction: row;
+	}
+	.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-chevron {
+		transform: none;
+	}
+	.shows-list:not(.shows-list--single) .show-item:nth-child(even).open .show-chevron {
+		transform: rotate(90deg);
+	}
+}
+
+/* ── פופאפ עגול מרחף ── */
+.promo-pop {
+	position: fixed;
+	left: 22px;
+	bottom: 22px;
+	z-index: 50;
+	animation: promoFloat 4.5s ease-in-out infinite;
+}
+.promo-pop[hidden] { display: none; }
+.promo-pop-link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 138px;
+	height: 138px;
+	padding: 18px;
+	border-radius: 50%;
+	background: var(--deep-red);
+	color: #fff;
+	text-decoration: none;
+	text-align: center;
+	font-family: 'Heebo', sans-serif;
+	font-size: 0.95rem;
+	font-weight: 500;
+	line-height: 1.35;
+	border: 3px solid var(--cream);
+	box-shadow: 0 10px 28px rgba(44, 24, 16, 0.32), 0 0 0 2px var(--warm-gold);
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.promo-pop-link strong {
+	display: block;
+	font-family: 'Secular One', sans-serif;
+	font-weight: 400;
+	font-size: 1.1rem;
+	color: #ffe3a8;
+	margin-top: 2px;
+}
+.promo-pop-link:hover { transform: scale(1.06); }
+.promo-pop-link:focus-visible { outline: 3px solid var(--warm-gold); outline-offset: 4px; }
+.promo-pop-close {
+	position: absolute;
+	top: -4px;
+	right: -4px;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	border: 1px solid rgba(44, 24, 16, 0.25);
+	background: var(--cream);
+	color: var(--navy);
+	font-size: 1.1rem;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+@keyframes promoFloat {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-9px); }
+}
+@media (max-width: 600px) {
+	.promo-pop { left: 12px; bottom: 14px; }
+	.promo-pop-link { width: 116px; height: 116px; padding: 14px; font-size: 0.84rem; }
+	.promo-pop-link strong { font-size: 0.98rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.promo-pop { animation: none; }
+}
+
+
+/* ── גלריה: שתי תמונות + וידאו לאורך ── */
+.media-gallery {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: stretch;
+}
+.media-gallery .gallery-img,
+.media-gallery .gallery-video {
+	aspect-ratio: 4 / 5;
+	height: 100%;
+	width: 100%;
+}
+.media-gallery .gallery-video {
+	position: relative;
+}
+.media-gallery .gallery-video video {
+	object-fit: cover;
+}
+.video-sound {
+	position: absolute;
+	bottom: 12px;
+	left: 12px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px 8px 12px;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(44, 24, 16, 0.72);
+	color: #fff;
+	font-family: 'Heebo', sans-serif;
+	font-size: 0.85rem;
+	cursor: pointer;
+	backdrop-filter: blur(4px);
+	transition: background 0.2s;
+}
+.video-sound:hover { background: rgba(168, 51, 42, 0.92); }
+.video-sound:focus-visible { outline: 3px solid var(--warm-gold); outline-offset: 2px; }
+.video-sound svg { width: 20px; height: 20px; flex-shrink: 0; }
+.video-sound .ico-on { display: none; }
+.video-sound[aria-pressed='true'] .ico-on { display: block; }
+.video-sound[aria-pressed='true'] .ico-off { display: none; }
+@media (max-width: 600px) {
+	.media-gallery {
+		grid-template-columns: 1fr 1fr;
+	}
+	.media-gallery .gallery-video {
+		grid-column: 1 / -1;
+		aspect-ratio: 4 / 5;
+		height: auto;
+	}
+}
+
+
+/* ── גלריה: קולאז' – וידאו קטן יותר לצד שתי התמונות ── */
+.media-gallery {
+	grid-template-columns: 5fr 7fr;
+	grid-auto-rows: 210px;
+	gap: 14px;
+	max-width: 760px;
+	margin-inline: auto;
+}
+.media-gallery .gallery-img,
+.media-gallery .gallery-video {
+	aspect-ratio: auto;
+	height: 100%;
+	width: 100%;
+	min-height: 0;
+}
+.media-gallery .gallery-video {
+	grid-column: 1;
+	grid-row: 1 / span 2;
+}
+.media-gallery .gallery-img { grid-column: 2; }
+.media-gallery .gallery-img:nth-of-type(1) { object-position: 50% 38%; }
+.media-gallery .gallery-img:nth-of-type(2) { object-position: 50% 55%; }
+@media (max-width: 600px) {
+	.media-gallery {
+		grid-template-columns: 5fr 7fr;
+		grid-auto-rows: 150px;
+		gap: 10px;
+	}
+	.media-gallery .gallery-video {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		aspect-ratio: auto;
+		height: 100%;
+	}
+	.video-sound { left: 8px; bottom: 8px; padding: 7px; }
+	.video-sound-label { display: none; }
+}
+
+
+/* ── עדכון: כותרת "ההצגות של…" קטנה יותר, ואותו עיצוב אצל רחלה וצביה ── */
+.shows h2.section-title {
+	font-size: clamp(1.4rem, 4vw, 1.9rem);
+	margin-bottom: 18px;
+}
+.shows .shows-list { margin-top: 0; }
+.zvia .shows-list { margin-top: 0; }
+.shows .shows-list--single .show-item,
+.zvia .show-item { background: var(--cream); }
+.shows .shows-list--single .show-item:hover { background: var(--cream-dark); }
+
+/* ── עדכון: החלפת צד התמונה בכרטיסים רק כשהם מוערמים (מסכים צרים); במסכים רחבים הכול מימין ── */
+.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-header {
+	flex-direction: row;
+}
+.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-chevron {
+	transform: none;
+}
+.shows-list:not(.shows-list--single) .show-item:nth-child(even).open .show-chevron {
+	transform: rotate(90deg);
+}
+@media (max-width: 900px) {
+	.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-header {
+		flex-direction: row-reverse;
+	}
+	.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-chevron {
+		transform: rotate(180deg);
+	}
+	.shows-list:not(.shows-list--single) .show-item:nth-child(even).open .show-chevron {
+		transform: rotate(90deg);
+	}
+}
+
+
+/* ── הירו: התמונה מעוגנת כך שהפנים של רחלה תמיד מתחת לטקסט ── */
+.hero-slideshow { inset: 0 0 -30% 0; }
+.hero-slideshow .slide { background-position: center 0%; }
+@media (min-aspect-ratio: 19/10) {
+	.hero-slideshow .slide { background-position: center 35%; }
+}
+
+
+/* ── הפופאפ מופיע רק אחרי שגוללים מעבר להירו, כדי לא לכסות את הכפתור והפנים ── */
+.promo-pop { transition: opacity 0.4s ease, visibility 0.4s; }
+.promo-pop:not(.promo-pop--show) { opacity: 0; visibility: hidden; pointer-events: none; }
+
+
+/* ── בולטים עם אייקון כוכב זהה לכולם ── */
+.soft-bullets li { padding-right: 30px; }
+.soft-bullets li::before {
+	content: '';
+	right: 2px;
+	top: 0.6em;
+	width: 18px;
+	height: 18px;
+	border-radius: 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c8903a' d='M12 2l2.9 6.6 7.1.7-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ── הירו: זום על הפנים כדי להראות פחות מהחלק העליון של התמונה ── */
+.hero-slideshow .slide {
+	transform: scale(1.32);
+	transform-origin: 56% 42%;
+}
+
+
+/* ── הירו: הטקסט מימין, הפנים של רחלה משמאל לו, ופחות מהחלק העליון של התמונה ── */
+.hero-slideshow .slide {
+	transform: scale(1.45);
+	transform-origin: 56% 50%;
+}
+@media (min-width: 901px) {
+	.hero-inner {
+		max-width: 1180px;
+		align-items: flex-start;
+	}
+	.hero-slideshow .slide {
+		transform: translate(-20%, -17%) scale(1.55);
+		transform-origin: 56% 50%;
+	}
+}
+
+@media (max-width: 900px) {
+	.hero-slideshow .slide {
+		transform: translateY(-12%) scale(1.45);
+		transform-origin: 56% 50%;
+	}
+}
+
+
+/* ── ייחודיות הפרוייקט: סקשן נפרד מיד אחרי "איך נולד הפרוייקט" ── */
+.unique { background: var(--section-alt); }
+.unique .sub-section-title { margin-bottom: 14px; }
+.unique .soft-bullets { margin-top: 0; }
+.unique .soft-bullets li + li { margin-top: 6px; }
+
+
+/* ── ייחודיות הפרוייקט: כל פריט ברקע צבעוני עם פינות מעוגלות, וכוכב גדול ממורכז ── */
+.unique .soft-bullets { display: grid; gap: 10px; }
+.unique .soft-bullets li,
+.unique .soft-bullets li + li {
+	margin-top: 0;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 14px 18px;
+	background: var(--cream);
+	border-radius: 16px;
+	box-shadow: 0 2px 10px rgba(44, 24, 16, 0.06);
+}
+.unique .soft-bullets li::before {
+	position: static;
+	flex: 0 0 34px;
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	border-radius: 0;
+}
+@media (max-width: 600px) {
+	.unique .soft-bullets li { gap: 12px; padding: 12px 14px; }
+	.unique .soft-bullets li::before { flex-basis: 28px; width: 28px; height: 28px; }
+}
+
+.unique .soft-bullets li::before { flex-shrink: 0; min-width: 28px; }
+.unique .soft-bullets li { text-align: right; }
+
+
+/* ── תמונות הכרטיסיות תמיד מימין (בלי החלפת צדדים) ── */
+.shows-list .show-item:nth-child(even) .show-header,
+.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-header {
+	flex-direction: row;
+}
+.shows-list .show-item:nth-child(even) .show-chevron,
+.shows-list:not(.shows-list--single) .show-item:nth-child(even) .show-chevron {
+	transform: none;
+}
+.shows-list .show-item:nth-child(even).open .show-chevron,
+.shows-list:not(.shows-list--single) .show-item:nth-child(even).open .show-chevron {
+	transform: rotate(90deg);
+}
+
+
+/* ── ייחודיות הפרוייקט: כותרת קצרה בצד ימין במקום הכוכב ── */
+.unique .soft-bullets li::before { display: none; }
+.unique .soft-bullets li {
+	align-items: stretch;
+	padding: 0;
+	gap: 0;
+	overflow: hidden;
+}
+.unique .u-label {
+	flex: 0 0 150px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 14px;
+	text-align: center;
+	font-family: 'Secular One', sans-serif;
+	font-weight: 400;
+	font-size: 1.1rem;
+	line-height: 1.25;
+	color: var(--navy);
+	background: rgba(200, 144, 58, 0.2);
+}
+.unique .u-text {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	padding: 14px 18px;
+}
+@media (max-width: 600px) {
+	.unique .u-label { flex-basis: 96px; font-size: 0.98rem; padding: 10px 8px; }
+	.unique .u-text { padding: 12px 14px; }
+}
+
+.unique .soft-bullets li,
+.unique .soft-bullets li + li {
+	padding: 0;
+	gap: 0;
+	align-items: stretch;
+}
+@media (max-width: 600px) {
+	.unique .soft-bullets li,
+	.unique .soft-bullets li + li { padding: 0; gap: 0; }
+}
+
+
+/* ── פוטר: רקע כמו האתר, ורק מסגרת מקווקוות עליונה ── */
+footer {
+	background: var(--cream);
+	color: var(--text-mid);
+	border: 0;
+	border-top: 1.5px dashed rgba(168, 51, 42, 0.38);
+}
+footer a,
+.builder-link {
+	color: var(--deep-red);
+}
+.builder-link:hover {
+	color: var(--navy);
+}
+
+
+/* ── יצירת קשר: טלפון ומייל לחיצים ── */
+.cta-section .cta-contact {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	margin: 0 auto 40px;
+	max-width: none;
+}
+.cta-section .cta-phone {
+	font-family: 'Secular One', sans-serif;
+	font-size: clamp(1.6rem, 5vw, 2.2rem);
+	color: var(--navy);
+	text-decoration: none;
+	letter-spacing: 0.02em;
+	unicode-bidi: isolate;
+}
+.cta-section .cta-email {
+	font-size: 1.1rem;
+	color: var(--text-mid);
+	text-decoration: none;
+	unicode-bidi: isolate;
+}
+.cta-section .cta-phone:hover,
+.cta-section .cta-email:hover { color: var(--deep-red); }
+.cta-section .cta-phone:focus-visible,
+.cta-section .cta-email:focus-visible { outline: 3px solid var(--warm-gold); outline-offset: 4px; border-radius: 6px; }
+
+
+/* ── טלפון ומייל: קצת קטנים יותר ── */
+.cta-section .cta-phone { font-size: clamp(1.2rem, 3.6vw, 1.5rem); }
+.cta-section .cta-email { font-size: 0.95rem; }
+
+
+/* ── פוטר: קו מקווקו עליון ברוחב 85% ── */
+footer {
+	position: relative;
+	border-top: 0;
+}
+footer::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 7.5%;
+	width: 85%;
+	border-top: 1.5px dashed rgba(168, 51, 42, 0.38);
+}
+
+
+/* ── צוות היצירה ── */
+.crew { background: var(--cream); }
+.crew h2.section-title {
+	font-size: clamp(1.4rem, 4vw, 1.9rem);
+	margin-bottom: 18px;
+}
+.crew-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+.crew-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	padding: 18px 16px;
+	text-align: center;
+	background: var(--section-alt);
+	border: 1.5px dashed rgba(168, 51, 42, 0.38);
+	border-radius: 16px;
+}
+.crew-role {
+	font-size: 0.9rem;
+	font-weight: 700;
+	letter-spacing: 0.03em;
+	color: var(--warm-gold);
+}
+.crew-names {
+	font-family: 'Secular One', sans-serif;
+	font-size: clamp(1.1rem, 3.4vw, 1.3rem);
+	line-height: 1.35;
+	color: var(--navy);
+}
+@media (max-width: 600px) {
+	.crew-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ── צוות היצירה: בלי כותרת, שתי קוביות לרוחב, שמות בלי בולד ── */
+.crew-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.crew-names {
+	font-family: 'Heebo', sans-serif;
+	font-weight: 400;
+	font-size: clamp(1rem, 3vw, 1.2rem);
+}
+@media (max-width: 600px) {
+	.crew-card { padding: 14px 10px; }
+}
+
+
+/* ── "היילייטס": פס נפרד בגוון חם, כדי להפריד אותו מההצגות של צביה ── */
+.logistics {
+	background: #f7ebd8;
+	padding-top: 36px;
+	padding-bottom: 36px;
+}
+.logistics .highlight-chip {
+	background: #fffaf2;
+	border-color: rgba(200, 144, 58, 0.35);
+}
+
+.logistics { background: #f6eee2; }
+.logistics .highlight-chip { background: #fbf6ee; border-color: rgba(200, 144, 58, 0.25); }
+
+
+/* ── הירו: תמונה חדשה (רחלה מול המדפים) – הפנים משמאל לטקסט ── */
+.hero-slideshow .slide {
+	background-position: 100% 0;
+	transform: scale(1.3);
+	transform-origin: 35% 37%;
+}
+@media (min-width: 901px) {
+	.hero-slideshow .slide {
+		transform: translateX(-8%) scale(1.3);
+		transform-origin: 35% 37%;
+	}
+}
+@media (max-width: 900px) {
+	.hero-slideshow .slide {
+		background-position: 54% 0;
+		transform: scale(1.3);
+		transform-origin: 54% 0;
+	}
+}
+
+
+/* ── היילייטס: גוון מנטה עדין, שונה בבירור מהרקע של צביה ── */
+.logistics { background: #e8f1ee; }
+.logistics .highlight-chip {
+	background: #f7fbf9;
+	border-color: rgba(42, 122, 110, 0.22);
+}
+
+
+/* ── היילייטס: גוונים של האתר – רקע בהיר ונקי, כרטיסים בקרם ── */
+.logistics { background: #fffdf9; }
+.logistics .highlight-chip {
+	background: var(--cream);
+	border-color: rgba(200, 144, 58, 0.35);
+}
+
+
+/* ── כותרת להיילייטס ── */
+.logistics h2.logistics-title {
+	text-align: center;
+	font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+	margin: 0 0 1.4rem;
+}
+
+
+/* ── כותרת לצוות ── */
+.crew h2.crew-title {
+	text-align: center;
+	font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+	margin: 0 0 1.2rem;
+}
+
+
+/* ── ייחודיות הפרוייקט: ריווח עליון ותחתון שווה – התוכן ממורכז אנכית ברקע ── */
+.unique { padding-top: 56px; padding-bottom: 56px; }
+@media (max-width: 600px) { .unique { padding-top: 44px; padding-bottom: 44px; } }
+.unique .sub-section-title, .unique h2 { margin-top: 0 !important; padding-top: 0 !important; }
+.unique .sub-section-block { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+.crew-grid { grid-template-columns: minmax(0, 1fr) !important; }
+
+
+/* ── טלפון באותו משקל כמו המייל; בלי בורדר מתחת לשותפים ── */
+.cta-section .cta-phone { font-family: 'Heebo', sans-serif; font-weight: 400; letter-spacing: 0; }
+.cta-section { border-top: 0; }
+.supporters { border-bottom: 0; }
+
+
+/* ── טלפון באותו צבע כמו המייל; שותפים לדרך במלבן לבן מעוגל ── */
+.cta-section .cta-phone { color: var(--text-mid); }
+.supporters-inner {
+	background: #ffffff;
+	border-radius: 20px;
+	padding: 26px 28px 30px;
+	box-shadow: 0 2px 14px rgba(60, 40, 20, 0.06);
+}
+
+
+/* ── פחות רווח מתחת לשותפים לדרך ── */
+.supporters { padding-bottom: 8px; }
+.cta-section { padding-top: 56px; }
+@media (max-width: 600px) { .cta-section { padding-top: 44px; } }
+
+
+/* ── הטיה קלה לתמונות הראשיות של רחלה וצביה ── */
+.rachela .rachela-photo { transform: rotate(-2deg); }
+.zvia .rachela-photo { transform: rotate(2deg); }
+.rachela .rachela-images, .zvia .rachela-images { overflow: visible; }
+@media (max-width: 900px) {
+	.rachela .rachela-photo { transform: rotate(-1.5deg); }
+	.zvia .rachela-photo { transform: rotate(1.5deg); }
+}
+
+
+/* ── הטיה מעט חזקה יותר ── */
+.rachela .rachela-photo { transform: rotate(-3.5deg); }
+.zvia .rachela-photo { transform: rotate(3.5deg); }
+@media (max-width: 900px) {
+	.rachela .rachela-photo { transform: rotate(-2.5deg); }
+	.zvia .rachela-photo { transform: rotate(2.5deg); }
+}
+
+
+/* ── 10px ריווח נוסף בין כל הסקשנים (באותו צבע רקע של הסקשן) ── */
+section:not(#top) { border-top: 10px solid transparent !important; }
+
+
+/* ── קרדיטים וצוות בתוך "עוד על התיאטרון" ── */
+.about-credits { margin-top: 1.6rem; display: flex; flex-direction: column; gap: 0.5rem; align-items: center; text-align: center; }
+.about-credits .character-credit { margin: 0; padding: 0; border: 0; }
+.about-credits .about-crew { margin-top: 1.1rem; width: 100%; max-width: 420px; }
+
+
+/* ── קרדיטים מעל תמונות רחלה; תמונת הגלריה החדשה ── */
+.about-credits { margin: 0 0 1.4rem; }
+.media-gallery .gallery-img:nth-of-type(1) { object-position: 28% 30%; }
+.about-credits--end { margin: 1.4rem 0 0; }
+.about-credits:not(.about-credits--end) { margin: 1.6rem 0 1.4rem; }
+
+
+/* ── שורת התמונות ממורכזת ── */
+.photo-row { margin-left: auto; margin-right: auto; }
+.photo-row-list { justify-content: safe center; }
+@media (max-width: 600px) {
+	.photo-row-list { overflow-x: visible; gap: 8px; padding-bottom: 0; }
+	.photo-row-item { flex: 1 1 0; }
+}
+
+
+/* ── "איך נולד הפרוייקט": כל התוכן ממורכז ── */
+.stage-body { max-width: 680px; margin-left: auto; margin-right: auto; text-align: center; }
+.stage-body p { text-align: center; margin-left: auto; margin-right: auto; }
+.stage-body .highlight { text-align: center; }
+
+
+/* ── שתי תמונות (רחלה וצביה) עם כיתוב מתחת לכל אחת ── */
+.photo-row { max-width: 700px; }
+.photo-row-list { gap: 18px; align-items: flex-start; }
+.photo-row-item { box-shadow: none; border-radius: 0; overflow: visible; aspect-ratio: auto; display: flex; flex-direction: column; gap: 12px; }
+.photo-row-item .photo-frame { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; box-shadow: 0 4px 14px rgba(44, 24, 16, 0.12); }
+.photo-row-item .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+.photo-row-item .photo-caption { margin: 0; font-size: 0.95rem; line-height: 1.5; color: var(--text-mid); text-align: center; font-style: italic; }
+@media (max-width: 600px) {
+	.photo-row-list { gap: 10px; }
+	.photo-row-item .photo-caption { font-size: 0.82rem; }
+}
+.about-credits--start { margin: 1.6rem 0 1.4rem; }
+.about-credits--start .about-crew { margin-top: 0; }
+
+
+/* ── ייעוץ אומנותי: מעט קטן יותר (פונטים ורווחים) ── */
+.about-crew { padding: 10px 16px; max-width: 340px; gap: 2px; }
+.about-crew .crew-role { font-size: 0.85rem; margin-bottom: 2px; }
+.about-crew .crew-names { font-size: 0.95rem; line-height: 1.4; }
+.about-credits--start { margin: 1.2rem 0 1.1rem; }
