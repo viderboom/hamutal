@@ -2479,3 +2479,54 @@ section:not(#top) { border-top: 10px solid transparent !important; }
 
 /* ── קרדיט בפוטר: קישור ללא כיוון LTR ── */
 .footer-credit .builder-link { direction: rtl; unicode-bidi: normal; }
+
+
+/* ── פסקאות בתיאור הצגה ── */
+.show-desc p { margin: 0 0 0.7em; }
+.show-desc p:last-child { margin-bottom: 0; }
+
+
+/* ── 4 הצגות של רחלה: שתי עמודות במסך רחב ── */
+@media (min-width: 901px) {
+	#shows .shows-list:has(> .show-item:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* ── תג "הצגה חדשה" ── */
+.show-badge {
+	display: inline-block;
+	margin-inline-start: 8px;
+	padding: 2px 9px;
+	font-family: 'Heebo', sans-serif;
+	font-style: normal;
+	font-size: 0.68rem;
+	font-weight: 500;
+	line-height: 1.5;
+	letter-spacing: 0.02em;
+	color: var(--deep-red);
+	background: rgba(200, 144, 58, 0.16);
+	border: 1px solid rgba(200, 144, 58, 0.45);
+	border-radius: 999px;
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+
+/* ── כפתור וואטסאפ קטן בתוך כל הצגה ── */
+.show-wa {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	margin-top: 14px;
+	padding: 6px 14px;
+	font-family: 'Heebo', sans-serif;
+	font-size: 0.82rem;
+	font-weight: 500;
+	color: var(--teal, #2a7a6e);
+	background: transparent;
+	border: 1px solid rgba(42, 122, 110, 0.45);
+	border-radius: 999px;
+	text-decoration: none;
+	transition: background 0.2s ease, color 0.2s ease;
+}
+.show-wa:hover, .show-wa:focus-visible { background: rgba(42, 122, 110, 0.1); }
